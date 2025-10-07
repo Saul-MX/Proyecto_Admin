@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de secion - IEU</title>  
+    <link rel="stylesheet" href="assets/css/style.css">      
+</head>
+<body>
+    <main class="container">
+        <section class="image__section">
+            <articule class="logo">
+                <p class="logo__ieu">IEU</p>
+                <div class="logo-text">
+                    <span>Instituto de</span>
+                    <span>Estudios</span>
+                    <span>Universitarios</span>
+                </div>
+            </articule>
+            
+            <figure class="illustration">
+                <img id="customImage" src="images/Rino_ieu_3D-removebg-preview.png" alt="Illustration">
+            </figure>
+        </section>
+
+        <div class="form-section">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('login')">Login</button>
+                <button class="tab" onclick="switchTab('register')">Registro</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login" class="form-content active">
+                <form onsubmit="event.preventDefault(); handleLogin();">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#" onclick="alert('Funcionalidad de recuperación de contraseña'); return false;">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login to Wifi</button>
+                </form>
+
+                <div class="register-link">
+                    Don't have an account? <a href="#" onclick="switchTab('register'); return false;">Register Now</a>
+                </div>
+
+                <div class="terms-link">
+                    <a href="#" onclick="alert('Términos y Servicios'); return false;">Terms and Services</a>
+                </div>
+
+                <div class="help-text">
+                    Have a problem? Contact us at<br>
+                    <a href="mailto:noc@maranatha.edu">noc@maranatha.edu</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register" class="form-content">
+                <form onsubmit="event.preventDefault(); handleRegister();">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Ingresa tu nombre completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Ingresa tu email" required id="correo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Matricula</label>
+                        <input type="text" placeholder="Elige un nombre de usuario" required id="matricula">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" placeholder="Crea una contraseña" required id="contrasena">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Telefono</label>
+                        <input type="password" placeholder="+52 222 222 222" required id="telefono">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Crear Cuenta</button>
+                </form>
+
+                <div class="register-link">
+                    ¿Ya tienes cuenta? <a href="#" onclick="switchTab('login'); return false;">Iniciar Sesión</a>
+                </div>
+
+                <div class="terms-link">
+                    <a href="#" onclick="alert('Términos y Servicios'); return false;">Terms and Services</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.form-content');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab).classList.add('active');
+        }
+
+        function handleLogin() {
+            alert('¡Función de Login! Aquí conectarías con tu backend.');
+        }
+
+        function handleRegister() {
+            alert('¡Función de Registro! Aquí conectarías con tu backend.');
+        }
+
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('customImage').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
